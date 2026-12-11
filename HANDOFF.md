@@ -1,10 +1,13 @@
 # HANDOFF.md
 
 ## Completed
-- Scaffolded project continuity docs (`AGENTS.md`, `TASKS.md`, `DECISIONS.md`, `HANDOFF.md`, `README.md`, `.gitignore`) and initialized the Git repository.
+- Created `.venv` with `pylibrelinkup` (`0.11.2`) and `requirements.txt`.
+- Added `.env.example` with LibreLinkUp follower account setup instructions.
+- Implemented `import_libre.py` with `.env` loading, regional `RedirectError` handling, timestamp deduplication, and cross-platform output to `~/Documents/glucose.jsonl`.
+- Renamed project title to `LibreLinkUp-Importer` in `README.md`.
 
 ## Current State
-- Clean working tree on `main` (local-only repository).
+- `import_libre.py` syntax-checked; ready to test as a background service (`cron` / `systemd` timer).
 
 ## Next Step
-- Create `requirements.txt`, `.env.example`, and `import_libre.py` to fetch and deduplicate LibreLinkUp readings into `glucose.jsonl`.
+- Test `import_libre.py` as a scheduled service and verify `~/Documents/glucose.jsonl` updates cleanly over time.

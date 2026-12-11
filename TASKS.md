@@ -4,13 +4,12 @@
 Initial project bootstrap and implementing the LibreLinkUp-to-JSONL importer script.
 
 ## Immediate Next Steps
-1. Create `requirements.txt` (`pylibrelinkup`) and `.env.example` (`LLU_EMAIL`, `LLU_PASSWORD`).
-2. Implement `import_libre.py` to authenticate, fetch `graphData`, deduplicate by `Timestamp`, and append to `glucose.jsonl`.
-3. Test the importer against a LibreLinkUp follower account and verify `glucose.jsonl` output.
-4. Set up a `cron` job or `systemd` timer to poll every 1–5 minutes.
+1. Test `import_libre.py` as a scheduled service (`cron` or `systemd` timer) to poll every 1–5 minutes.
+2. Verify `~/Documents/glucose.jsonl` updates cleanly without duplicates.
 
 ## Active Bugs / Blockers
 - None.
 
 ## Recently Completed
+- [2026-12-11] Created `.venv`, `requirements.txt`, `.env.example`, and `import_libre.py` (with `RedirectError` handling and `~/Documents/glucose.jsonl` output).
 - [2026-12-11] Initialized project scaffold and repository.
