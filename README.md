@@ -38,5 +38,12 @@ systemctl --user list-timers librelinkup-importer.timer
 journalctl --user -u librelinkup-importer.service -n 20
 ```
 
+## Exporting Full History (LibreView CSV)
+LibreLinkUp only provides the last 12 hours of glucose data. To download your complete historical data as a CSV file, use **LibreView** (Abbott's web portal that your LibreLink app automatically syncs with):
+
+1. **Sign in to LibreView**: Go to [www.libreview.com](https://www.libreview.com) and sign in with the same email and password you use for the LibreLink app.
+2. **Open Glucose History**: Click the **Glucose History** icon (a small graph curve) in the top-left corner.
+3. **Download the CSV file**: Click **Download Glucose Data** (the downward arrow icon) in the top-right corner, complete the "I'm not a robot" verification, and click **Download**. A `.csv` file (e.g., `YourName_glucose_date.csv`) will be saved to your downloads folder.
+
 ## Continuity Docs
 See `AGENTS.md`, `TASKS.md`, `DECISIONS.md`, and `HANDOFF.md` for project state and conventions.
