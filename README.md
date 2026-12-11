@@ -23,5 +23,20 @@ export LLU_PASSWORD="your-password"
 python import_libre.py
 ```
 
+## Systemd User Service (5-Minute Timer)
+Install the unit files from `systemd/` into `~/.config/systemd/user/` and enable the 5-minute timer:
+```bash
+mkdir -p ~/.config/systemd/user
+cp systemd/librelinkup-importer.service systemd/librelinkup-importer.timer ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now librelinkup-importer.timer
+```
+
+Check timer status and service logs:
+```bash
+systemctl --user list-timers librelinkup-importer.timer
+journalctl --user -u librelinkup-importer.service -n 20
+```
+
 ## Continuity Docs
 See `AGENTS.md`, `TASKS.md`, `DECISIONS.md`, and `HANDOFF.md` for project state and conventions.

@@ -1,0 +1,10 @@
+[Unit]
+Description=Import FreeStyle Libre 2 glucose readings via LibreLinkUp
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Documents/Projects/LibreLinkUp-Importer
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/Documents/Projects/LibreLinkUp-Importer/.venv/bin/python %h/Documents/Projects/LibreLinkUp-Importer/import_libre.py
