@@ -52,6 +52,14 @@ def parse_timestamp(raw: str) -> datetime:
     raise ValueError(f"Unsupported timestamp format: {raw!r}")
 
 
+def _parse_optional_float(raw: str) -> float | None:
+    """Parse an optional localized numeric string into a float or None."""
+    cleaned = raw.strip()
+    if not cleaned:
+        return None
+    return float(cleaned.replace(",", "."))
+
+
 def parse_csv_file(path: Path) -> list[dict[str, Any]]:
     """Parse a LibreView CSV file into glucose.jsonl-compatible records."""
     records: list[dict[str, Any]] = []
@@ -69,41 +77,71 @@ def parse_csv_file(path: Path) -> list[dict[str, Any]]:
             if len(row) < 6:
                 continue
             record_type = row[3].strip()
-            if record_type == "0":
-                raw_val = row[4].strip()
-            elif record_type == "1":
-                raw_val = row[5].strip()
-            else:
-                continue
-
-            if not raw_val:
-                continue
-
-            numeric_val = float(raw_val.replace(",", "."))
-            if is_mmol:
-                mmol_l = round(numeric_val, 1)
-                mg_dl = round(numeric_val * MG_PER_DL_FACTOR, 1)
-            else:
-                mg_dl = round(numeric_val, 1)
-                mmol_l = round(numeric_val / MG_PER_DL_FACTOR, 1)
-
             local_dt = parse_timestamp(row[2])
             utc_dt = local_dt.astimezone().astimezone(timezone.utc)
+            base_fields = {
+                "factory_timestamp": str(utc_dt),
+                "timestamp": local_dt.strftime("%Y-%m-%d %H:%M:%S"),
+                "source": "csv",
+            }
 
-            records.append(
-                {
-                    "factory_timestamp": str(utc_dt),
-                    "timestamp": local_dt.strftime("%Y-%m-%d %H:%M:%S"),
-                    "type": int(record_type),
-                    "value_in_mg_per_dl": mg_dl,
-                    "measurement_color": 1,
-                    "glucose_units": 0 if is_mmol else 1,
-                    "value": mmol_l,
-                    "is_high": False,
-                    "is_low": False,
-                    "source": "csv",
-                }
-            )
+            if record_type in ("0", "1"):
+                raw_val = row[4].strip() if record_type == "0" else row[5].strip()
+                if not raw_val:
+                    continue
+                numeric_val = float(raw_val.replace(",", "."))
+                if is_mmol:
+                    mmol_l = round(numeric_val, 1)
+                    mg_dl = round(numeric_val * MG_PER_DL_FACTOR, 1)
+                else:
+                    mg_dl = round(numeric_val, 1)
+                    mmol_l = round(numeric_val / MG_PER_DL_FACTOR, 1)
+
+                records.append(
+                    {
+                        **base_fields,
+                        "type": int(record_type),
+                        "value_in_mg_per_dl": mg_dl,
+                        "measurement_color": 1,
+                        "glucose_units": 0 if is_mmol else 1,
+                        "value": mmol_l,
+                        "is_high": False,
+                        "is_low": False,
+                    }
+                )
+            elif record_type == "5":
+                non_numeric_food = len(row) > 8 and row[8].strip() == "1"
+                carbs_grams = _parse_optional_float(row[9]) if len(row) > 9 else None
+                carbs_servings = _parse_optional_float(row[10]) if len(row) > 10 else None
+                notes = (row[13].strip() or None) if len(row) > 13 else None
+                if (
+                    carbs_grams is None
+                    and carbs_servings is None
+                    and not non_numeric_food
+                    and notes is None
+                ):
+                    continue
+                records.append(
+                    {
+                        **base_fields,
+                        "type": 5,
+                        "carbs_grams": carbs_grams,
+                        "carbs_servings": carbs_servings,
+                        "non_numeric_food": non_numeric_food,
+                        "notes": notes,
+                    }
+                )
+            elif record_type == "6":
+                notes = row[13].strip() if len(row) > 13 else ""
+                if not notes:
+                    continue
+                records.append(
+                    {
+                        **base_fields,
+                        "type": 6,
+                        "notes": notes,
+                    }
+                )
     return records
 
 
@@ -124,22 +162,27 @@ def load_existing_records(path: Path) -> list[dict[str, Any]]:
     return records
 
 
+def dedup_key(record: dict[str, Any]) -> tuple[str, int, str]:
+    """Build a deduplication key for a glucose, meal, or note record."""
+    minute = str(record.get("timestamp") or record.get("Timestamp") or "")[:16]
+    rec_type = int(record.get("type", 0))
+    if rec_type in (5, 6):
+        return (minute, rec_type, str(record.get("notes") or ""))
+    return (minute, rec_type, "")
+
+
 def merge_into_jsonl(path: Path, new_records: list[dict[str, Any]]) -> int:
-    """Merge new_records into path, deduplicating by minute and sorting chronologically."""
+    """Merge new_records into path, deduplicating by minute/type and sorting chronologically."""
     existing = load_existing_records(path)
-    seen_minutes: set[str] = set()
-    for rec in existing:
-        ts = rec.get("timestamp") or rec.get("Timestamp")
-        if ts:
-            seen_minutes.add(str(ts)[:16])
+    seen = {dedup_key(rec) for rec in existing}
 
     added = 0
     for rec in new_records:
-        minute_key = str(rec["timestamp"])[:16]
-        if minute_key in seen_minutes:
+        key = dedup_key(rec)
+        if key in seen:
             continue
         existing.append(rec)
-        seen_minutes.add(minute_key)
+        seen.add(key)
         added += 1
 
     existing.sort(key=lambda r: str(r.get("timestamp") or r.get("Timestamp") or ""))
@@ -174,7 +217,7 @@ def main() -> None:
 
     added = merge_into_jsonl(OUTPUT_FILE, all_records)
     print(
-        f"Processed {len(csv_files)} CSV file(s), parsed {len(all_records)} glucose rows, "
+        f"Processed {len(csv_files)} CSV file(s), parsed {len(all_records)} rows, "
         f"added {added} new records to {OUTPUT_FILE}."
     )
 
