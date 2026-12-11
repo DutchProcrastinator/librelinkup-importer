@@ -5,7 +5,7 @@ A lightweight Python importer that fetches FreeStyle Libre 2 glucose readings fr
 ## Features
 - Authenticates with a LibreLinkUp follower account via `.env` or environment variables (`LLU_EMAIL`, `LLU_PASSWORD`), with automatic regional redirect handling.
 - Polls recent readings (`graphData`) and deduplicates by timestamp.
-- Appends new readings to `~/Documents/glucose.jsonl` (cross-platform: Linux, macOS, Windows).
+- Appends new readings to `~/Documents/glucose.jsonl` (cross-platform: Linux, macOS, Windows — should work on Windows and macOS, though untested there).
 - Designed for periodic runs (e.g., every 1–5 minutes via `cron` or `systemd` timer).
 
 ## Tech Stack
