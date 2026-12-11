@@ -5,7 +5,7 @@ A lightweight Python importer that fetches FreeStyle Libre 2 glucose readings fr
 ## Features
 - Authenticates with a LibreLinkUp follower account via `.env` or environment variables (`LLU_EMAIL`, `LLU_PASSWORD`), with automatic regional redirect handling.
 - Polls recent readings (`graphData`) and deduplicates by timestamp.
-- Appends new readings to `~/Documents/glucose.jsonl` (cross-platform: Linux, macOS, Windows — should work on Windows and macOS, though untested there).
+- Appends new readings to `glucose.jsonl` in your Documents folder (`~/Documents` on Linux/macOS, `%USERPROFILE%\Documents` on Windows — should work on Windows and macOS, though untested there).
 - Designed for periodic runs (e.g., every 1–5 minutes via `cron` or `systemd` timer).
 
 ## Tech Stack
@@ -44,7 +44,7 @@ LibreLinkUp only provides the last 12 hours of glucose data. To download your co
 1. **Sign in to LibreView**: Go to [www.libreview.com](https://www.libreview.com) and sign in with the same email and password you use for the LibreLink app.
 2. **Open Glucose History**: Click the **Glucose History** icon (a small graph curve) in the top-left corner.
 3. **Download the CSV file**: Click **Download Glucose Data** (the downward arrow icon) in the top-right corner, complete the "I'm not a robot" verification, and click **Download**. A `.csv` file (e.g., `YourName_glucose_date.csv`) will be saved to your downloads folder.
-4. **Place the file**: Move the downloaded `.csv` file into `~/Documents` or into the `LibreLinkUp-Importer` folder.
+4. **Place the file**: Move the downloaded `.csv` file into your Documents folder (`~/Documents` on Linux/macOS, `%USERPROFILE%\Documents` on Windows) or into the `LibreLinkUp-Importer` folder.
 
 ## Continuity Docs
 See `AGENTS.md`, `TASKS.md`, `DECISIONS.md`, and `HANDOFF.md` for project state and conventions.
