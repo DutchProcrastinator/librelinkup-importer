@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Data & Secrets
+.env
+.env.local
+*.jsonl
+
+# OS / Editor
+.DS_Store
+*.swp
+.vscode/
+.idea/
