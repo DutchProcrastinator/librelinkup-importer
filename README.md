@@ -1,11 +1,11 @@
 # LibreLinkUp-Importer
 
-A lightweight Python importer that fetches FreeStyle Libre 2 glucose readings from the LibreLinkUp API and stores them locally as deduplicated JSON Lines (`~/Documents/glucose.jsonl`).
+A lightweight Python importer that fetches FreeStyle Libre 2 glucose readings from the LibreLinkUp API and stores them locally as deduplicated JSON Lines (`~/Documents/.librelink/glucose.jsonl`).
 
 ## Features
 - Authenticates with a LibreLinkUp follower account via `.env` or environment variables (`LLU_EMAIL`, `LLU_PASSWORD`), with automatic regional redirect handling.
 - Polls recent readings (`graphData`) and deduplicates by timestamp.
-- Appends new readings to `glucose.jsonl` in your Documents folder (`~/Documents` on Linux/macOS, `%USERPROFILE%\Documents` on Windows — should work on Windows and macOS, though untested there).
+- Appends new readings to `glucose.jsonl` in your `.librelink` folder (`~/Documents/.librelink` on Linux/macOS, `%USERPROFILE%\Documents\.librelink` on Windows — should work on Windows and macOS, though untested there).
 - Designed for periodic runs (e.g., every 1–5 minutes via `cron` or `systemd` timer).
 
 ## Tech Stack

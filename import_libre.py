@@ -10,7 +10,7 @@ from typing import Any
 from pylibrelinkup import APIUrl, PyLibreLinkUp
 from pylibrelinkup.exceptions import RedirectError
 
-OUTPUT_FILE = Path.home() / "Documents" / "glucose.jsonl"
+OUTPUT_FILE = Path.home() / "Documents" / ".librelink" / "glucose.jsonl"
 
 
 def load_dotenv(path: Path = Path(".env")) -> None:
