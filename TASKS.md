@@ -4,7 +4,7 @@
 Automated 5-minute polling active; ready for downstream visualization and monitoring in `LibreLinkUp-Monitor`.
 
 ## Immediate Next Steps
-1. Monitor `~/Documents/glucose.jsonl` and `journalctl --user -u librelinkup-importer.service` across timer intervals; optionally enable `loginctl enable-linger` if polling should continue while logged out.
+1. Monitor `~/Documents/.librelink/glucose.jsonl` and `journalctl --user -u librelinkup-importer.service` across timer intervals; optionally enable `loginctl enable-linger` if polling should continue while logged out.
 
 ## Active Bugs / Blockers
 - None.

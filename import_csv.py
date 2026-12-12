@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-OUTPUT_FILE = Path.home() / "Documents" / "glucose.jsonl"
+OUTPUT_FILE = Path.home() / "Documents" / ".librelink" / "glucose.jsonl"
 MG_PER_DL_FACTOR = 18.0182
 TIMESTAMP_FORMATS = (
     "%d-%m-%Y %H:%M",
@@ -196,7 +196,7 @@ def merge_into_jsonl(path: Path, new_records: list[dict[str, Any]]) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Import LibreView CSV glucose history into ~/Documents/glucose.jsonl."
+        description="Import LibreView CSV glucose history into ~/Documents/.librelink/glucose.jsonl."
     )
     parser.add_argument(
         "csv_path",
