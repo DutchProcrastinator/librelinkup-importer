@@ -5,6 +5,6 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-WorkingDirectory=%h/Documents/Projects/LibreLinkUp-Importer
+WorkingDirectory=%h/Documents/Projects/librelinkup-importer
 Environment=PYTHONUNBUFFERED=1
-ExecStart=%h/Documents/Projects/LibreLinkUp-Importer/.venv/bin/python %h/Documents/Projects/LibreLinkUp-Importer/import_libre.py
+ExecStart=%h/Documents/Projects/librelinkup-importer/.venv/bin/python %h/Documents/Projects/librelinkup-importer/import_libre.py
