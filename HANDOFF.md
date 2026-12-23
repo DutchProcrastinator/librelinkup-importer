@@ -9,7 +9,7 @@
 
 ## Current State
 - Working tree is clean; `origin/main` is up to date.
-- `librelinkup-importer.timer` is active and enabled on a 5-minute `OnCalendar=*-*-* *:0/5:00` schedule (`Linger=no` on user `user`).
+- `librelinkup-importer.timer` is active and enabled on a 5-minute `OnCalendar=*-*-* *:0/5:00` schedule (`Linger=no`).
 
 ## Next Step
-- Build downstream dashboard and summary tools in `LibreLinkUp-Monitor` consuming `~/Documents/.librelink/glucose.jsonl` (and optionally run `loginctl enable-linger user` if background polling is needed when logged out).
+- Build downstream dashboard and summary tools in `LibreLinkUp-Monitor` consuming `~/Documents/.librelink/glucose.jsonl` (and optionally run `loginctl enable-linger` if background polling is needed when logged out).
