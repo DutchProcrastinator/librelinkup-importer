@@ -15,7 +15,7 @@
 - Target Python 3.11+.
 - Keep functions small, single-purpose, and well-typed.
 - Never hardcode credentials; read `LLU_EMAIL` and `LLU_PASSWORD` from environment variables (or `.env`).
-- Deduplicate readings by `Timestamp` before appending to `glucose.jsonl`.
+- Write `glucose.jsonl` only through `store.merge_into_jsonl` (lock, atomic replace, keeps owner, UTC-minute dedup).
 
 ## Verification
 - Run `python import_libre.py` (with valid env vars) to verify API login and JSONL output.

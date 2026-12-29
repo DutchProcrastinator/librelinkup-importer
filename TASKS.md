@@ -1,10 +1,10 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
-Automated 5-minute polling active; ready for downstream visualization and monitoring in `LibreLinkUp-Monitor`.
+Automated 5-minute polling active on a separate always-on server; ready for downstream visualization and monitoring in `LibreLinkUp-Monitor`.
 
 ## Immediate Next Steps
-1. Monitor `~/Documents/.librelink/glucose.jsonl` and `journalctl --user -u librelinkup-importer.service` across timer intervals; optionally enable `loginctl enable-linger` if polling should continue while logged out.
+1. Monitor `~/Documents/.librelink/glucose.jsonl` and `journalctl -u librelinkup-importer.service` on that server across timer intervals.
 
 ## Active Bugs / Blockers
 - None.
