@@ -10,6 +10,7 @@ env/
 .env
 .env.local
 *.jsonl
+*.[cC][sS][vV]
 
 # OS / Editor
 .DS_Store

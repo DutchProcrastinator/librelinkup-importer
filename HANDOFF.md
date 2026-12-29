@@ -8,8 +8,8 @@
 - Added `import_csv.py` to import historical LibreView CSV exports (`*glucose*.csv` / `*gluco_data*.csv`) into `~/Documents/.librelink/glucose.jsonl` with minute-level deduplication, chronological sorting, and support for meal (type 5) and note (type 6) records.
 
 ## Current State
-- Working tree is clean; `origin/main` is up to date.
-- `librelinkup-importer.timer` is active and enabled on a 5-minute `OnCalendar=*-*-* *:0/5:00` schedule (`Linger=no`).
+- On 2026-12-29 the timer was inactive and the units were not in `~/.config/systemd/user/`; reinstall them (see README) to resume polling.
+- Data written before 2026-12-29 may hold API/CSV duplicates and made-up `is_high`/`is_low` on CSV records; it was left unchanged.
 
 ## Next Step
 - Build downstream dashboard and summary tools in `LibreLinkUp-Monitor` consuming `~/Documents/.librelink/glucose.jsonl` (and optionally run `loginctl enable-linger` if background polling is needed when logged out).
