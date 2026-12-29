@@ -55,3 +55,6 @@ Dates and units are detected from the file. Use `--date-order dmy|mdy` if day an
 
 ## Continuity Docs
 See `AGENTS.md`, `TASKS.md`, `DECISIONS.md`, and `HANDOFF.md` for project state and conventions.
+
+## License
+GPL-3.0-or-later. See [LICENSE](LICENSE).
