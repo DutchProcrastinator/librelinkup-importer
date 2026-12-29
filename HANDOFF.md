@@ -8,7 +8,7 @@
 - Added `import_csv.py` to import historical LibreView CSV exports (`*glucose*.csv` / `*gluco_data*.csv`) into `~/Documents/.librelink/glucose.jsonl` with minute-level deduplication, chronological sorting, and support for meal (type 5) and note (type 6) records.
 
 ## Current State
-- On 2026-12-29 the timer was inactive and the units were not in `~/.config/systemd/user/`; reinstall them (see README) to resume polling.
+- Polling runs on a separate always-on server (system units, not this PC's user units). On 2026-12-29 it still ran the code from before the bug fixes.
 - Data written before 2026-12-29 may hold API/CSV duplicates and made-up `is_high`/`is_low` on CSV records; it was left unchanged.
 
 ## Next Step
