@@ -68,6 +68,17 @@ def _read(path: Path) -> tuple[list[Record], list[bytes]]:
     return records, damaged
 
 
+def _copy_owner_and_mode(source: Path, target: Path) -> None:
+    """Keep ownership and permissions; the importer may run as another user."""
+    info = source.stat()
+    target.chmod(info.st_mode)
+    if hasattr(os, "chown"):
+        try:
+            os.chown(target, info.st_uid, info.st_gid)
+        except PermissionError:
+            pass
+
+
 def _write_atomic(path: Path, records: list[Record]) -> None:
     """Replace path in one step, so a failed write leaves the old file intact."""
     fd, temp_name = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
@@ -79,7 +90,7 @@ def _write_atomic(path: Path, records: list[Record]) -> None:
             handle.flush()
             os.fsync(handle.fileno())
         if path.exists():
-            temp.chmod(path.stat().st_mode)
+            _copy_owner_and_mode(path, temp)
         os.replace(temp, path)
     finally:
         temp.unlink(missing_ok=True)
